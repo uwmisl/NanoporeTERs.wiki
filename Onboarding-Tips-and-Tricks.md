@@ -3,7 +3,7 @@ This is mostly a collection of notes that I took during my onboarding, which wil
 ## Use a virtual machine for development 
 
 ### Why?
-Since most of our code is intended to run on Linux, and SSHing into MISL-A can be painful, I just run a virtual machine with the same operating system (Linux CentOS 7), and transfer the code over when I'm confident it works :). 
+Since most of our code is intended to run on Linux, and SSHing into MISL-A can be painful. To get around this, I just run a virtual machine with the same operating system (Linux CentOS 7), and transfer the code over when I'm confident it works :). 
 
 This also lets you test distributions on different operating systems, so we can make sure that researchers can run our software regardless of their setup. 
 
