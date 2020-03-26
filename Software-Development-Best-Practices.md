@@ -105,4 +105,4 @@ def polymerase_chain_reaction(dna: DNA, enzyme: Enzyme, cycles=10) -> List[DNA]:
 - **Collaboration**: Easier for collaborators and people new to the project to understand what needs to change.
 
 
-[tech_infra_wiki_doc]: https://github.com/uwmisl/NanoporeTERs/wiki/Project-Infrastructure/#
+[tech_infra_wiki_doc]: https://github.com/uwmisl/NanoporeTERs/wiki/Project-Infrastructure#convention
