@@ -1,3 +1,6 @@
+# Overview 
+
+Here are some software development tips that I've learned over the years for rapidly creating high-quality software. They have served me well, but they are by no means exhaustive or authoritative, so please feel free to add and edit.
 
 ## Table of Contents
 - [Best Practices](#best-practices)
@@ -20,7 +23,7 @@ Some code is self-documenting, but for all else, my personal rule of thumb is as
   - A description of what the function returns.
   - (optional, recommended) A description of what exceptions it can raise.
 
-For documentation, we abide by the [numpy docstring convention][tech_infra_wiki_doc].
+For documentation convention, I recommend the [numpy docstring convention][tech_infra_wiki_doc].
 
 For example, if we have a module called `dna.py` that contains dna-manipulation code, it might look something like this:
 
@@ -65,24 +68,21 @@ def polymerase_chain_reaction(dna: DNA, enzyme: Enzyme, cycles=10) -> List[DNA]:
 
 ### How to write a TODO
 
-On my previous teams, one rule that brought us great success was *"For every TODO you write, create a corresponding Github Issue, and link it in the TODO"*.
+On my previous teams, one rule that brought us great success was *"For every TODO you write, create a corresponding GitHub Issue, and link it in the TODO"*.
 
-Or, in a quasi-rhyme form:
-**For every TODO, file an Iss-ue**
+Or, in a quasi-rhyming form:
+
+> For every TODO, file an Iss-ue
 
 These TODOs take the form:
-"TODO: ${high-level description of what needs to be achieved}: ${URL to github issue}"
+"TODO: ${high-level description of what needs to be achieved}: ${URL to GitHub issue}"
 
 For example, instead of:
 ```python
 def polymerase_chain_reaction(dna: DNA, enzyme: Enzyme, cycles=10) -> List[DNA]:
     dispense(enzyme)
-    # ...
     dna.unwind() # TODO: Improve DNA unwind
-    # ...
     dna.do_something_else()
-
-    code.i_want_to_improve() 
 ```
 
 It's preferred to have something like:
@@ -90,15 +90,13 @@ It's preferred to have something like:
 ```python
 def polymerase_chain_reaction(dna: DNA, enzyme: Enzyme, cycles=10) -> List[DNA]:
     dispense(enzyme)
-    # ...
     dna.unwind() # TODO: Move the DNA unwind logic to the top of the function : https://github.com/uwmisl/NanoporeTERs/issues/1
-    # ...
     dna.do_something_else()
 ```
 
  This approach provides a number of advantages:
 
-- **Progress-tracking**: Bare TODOs don't provide any sense of progress or priority, but github issues do 😃
+- **Progress-tracking**: TODOs alone don't provide any sense of progress or priority, but GitHub issues do 😃
 
 - **Details**: One can elaborate more in a GitHub issue more than in code comments. Tracking details in Issues also preserves history in a way that code TODOs alone cannot.
 
