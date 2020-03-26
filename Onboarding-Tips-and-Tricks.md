@@ -28,3 +28,10 @@ If that’s true for you too, here are some things I’ve found useful when runn
 - If you’re using VSCode as an editor (which I HIGHLY recommend), change the default keybindings to match the Mac ones.
     - VSCode extension here: https://marketplace.visualstudio.com/items?itemName=fredhappyface.mackeybindings
     - You can also change it from the keybindings window, copying in this JSON: https://github.com/FredHappyface/VSCode.OSKeybindings/blob/master/MarkdownAllInOne.json
+
+
+## Writing Docs
+
+### Github Wiki 
+
+- Github wikis don't natively support markdown table of contents. Here's a tool that does that for you! https://imthenachoman.github.io/nGitHubTOC/ (found by the discussion here https://github.com/isaacs/github/issues/215) 
