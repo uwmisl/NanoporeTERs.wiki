@@ -1,6 +1,25 @@
 
 Here are my infrastructure recommendations for supporting our goal of writing distributable, maintainable software that other clients can consume and enjoy. These recommendations will facillitate this goal from end-to-end: from dependency management to deployment. I'm making these recommendations based on personal experience, research, and discussions with others, but my conclusions are by no means authoritative. Please edit/discuss if you have other ideas :)
 
+# Table of Contents
+
+- [Testing](#testing)
+- [Package management](#package-management)
+- [Version Control](#version-control)
+  - [Git Hooks](#git-hooks)
+  - [Code hosting](#code-hosting)
+- [Code](#code)
+  - [Project structure ](#project-structure-)
+  - [Style guide and Formatting](#style-guide-and-formatting)
+  - [Documentation](#documentation)
+    - [Convention](#convention)
+    - [Tooling](#tooling)
+  - [Linting](#linting)
+  - [Typing](#typing)
+- [Issue Tracking](#issue-tracking)
+    - [Deployment](#deployment)
+    - [Continuous Integration and Pipelines](#continuous-integration-and-pipelines)
+
 # Testing
 
 Unit tests are a critical part of any sustainable software project.
