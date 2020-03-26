@@ -154,7 +154,7 @@ Unit tests are a critical part of any sustainable software project.
 
 Integration tests are important as well. I need to understand the NanoporeTERs project more deeply before I make specific recommendations around integration testing.
 
-For unit testing, I recommend using Python's builtin [unittest][unittest_py] framework, and using [Green][green_py] as a test runner. I recommend unittest because it's simple and already built into Python, and Green because it formats the tests
+For unit testing, I recommend using [Pytest][pytest_py].
 
 Unit tests should be run upon pushing to the repository (see [Git Hooks](#git-hooks)). Pipeline builds should only succeed if unit tests pass (see [Continuous Integration and Pipelines](#continuous-integration-and-pipelines)).
 
@@ -197,7 +197,7 @@ This pipeline will kick off flows to check formatting, linting, and unit tests, 
 
 [unittest_py]: https://docs.python.org/3/library/unittest.html
 [black_py]: https://github.com/psf/black
-[green_py]: https://github.com/CleanCut/green#green
+[pytest_py]: https://doc.pytest.org/en/3.0.4/
 [hypothesis_py]: https://medium.com/homeaway-tech-blog/write-better-python-with-hypothesis-5b31ac268b69
 [travis_ci]: https://travis-ci.org/
 [git_push_hook]: https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks
