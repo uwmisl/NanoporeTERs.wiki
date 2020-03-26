@@ -3,7 +3,7 @@ Here are my infrastructure recommendations for supporting our goal of writing di
 
 # Table of Contents
 
-- [Testing](#testing)
+
 - [Package management](#package-management)
 - [Version Control](#version-control)
   - [Git Hooks](#git-hooks)
@@ -16,23 +16,10 @@ Here are my infrastructure recommendations for supporting our goal of writing di
     - [Tooling](#tooling)
   - [Linting](#linting)
   - [Typing](#typing)
+  - [Testing](#testing)
 - [Issue Tracking](#issue-tracking)
-    - [Deployment](#deployment)
-    - [Continuous Integration and Pipelines](#continuous-integration-and-pipelines)
-
-# Testing
-
-Unit tests are a critical part of any sustainable software project.
-
-Integration tests are important as well. I need to understand the NanoporeTERs project more deeply before I make specific recommendations around integration testing.
-
-For unit testing, I recommend using Python's builtin [unittest][unittest_py] framework, and using [Green][green_py] as a test runner. I recommend unittest because it's simple and already built into Python, and Green because it formats the tests
-
-Unit tests should be run upon pushing to the repository (see [Git Hooks](#git-hooks)). Pipeline builds should only succeed if unit tests pass (see [Continuous Integration and Pipelines](#continuous-integration-and-pipelines)).
-
-I've heard good things about [Hypothesis](hypothesis_py) test framework (it auto-generates edge-cases), but it might be overkill right now.
-
-I recommend we start with the unit test framework available out of the box, then bring in more heavy test frameworks as needed.
+- [Deployment](#deployment)
+- [Continuous Integration and Pipelines](#continuous-integration-and-pipelines)
 
 # Package management
 
@@ -160,6 +147,21 @@ Choosing Pep 484 and PyType force us to build for Python >= 3.5, but this should
 
 I don't know how well this plays with numpy/scipy out of the box, but there is a [data-science-types][data_science_types_py] type-hints package to help, which covers a subset of matplotlib, pandas, and numpy.
 
+
+## Testing
+
+Unit tests are a critical part of any sustainable software project.
+
+Integration tests are important as well. I need to understand the NanoporeTERs project more deeply before I make specific recommendations around integration testing.
+
+For unit testing, I recommend using Python's builtin [unittest][unittest_py] framework, and using [Green][green_py] as a test runner. I recommend unittest because it's simple and already built into Python, and Green because it formats the tests
+
+Unit tests should be run upon pushing to the repository (see [Git Hooks](#git-hooks)). Pipeline builds should only succeed if unit tests pass (see [Continuous Integration and Pipelines](#continuous-integration-and-pipelines)).
+
+I've heard good things about [Hypothesis](hypothesis_py) test framework (it auto-generates edge-cases), but it might be overkill right now.
+
+I recommend we start with the unit test framework available out of the box, then bring in more heavy test frameworks as needed.
+
 # Issue Tracking
 
 It'll be useful to know what each developer is working on, to avoid toe-stepping, merge conflicts, and regressions. This is where [Issue Tracking][issue_tracking] comes in handy. If we take a few moments to create a a Feature/Bug description of what we're working on, it'll likely reduce such collisions.
@@ -173,11 +175,11 @@ Git issues should suffice.
 - Security Vulnerabilities: Issues that need to be fixed for security reasons. These often result in immediate patch releases.
 
 
-### Deployment
+# Deployment
 
 In agreement with Katie's GE slides, I think Docker would be a wise choice for distribution, as it's widely used and thus easier for our users to integrate into their existing workflows. It's also easy to set up. By using nix, we can pipe the nix-build output straight into a Docker image.
 
-### Continuous Integration and Pipelines
+# Continuous Integration and Pipelines
 
 Continuous integration is important for incremental development and modular releases.
 
