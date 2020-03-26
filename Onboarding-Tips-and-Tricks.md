@@ -9,7 +9,7 @@ This also lets you test distributions on different operating systems, so we can 
 
 I've found installing VMWare on my machine has been a huge timesaver: it lets me rapidly switch back and forth testing things on Ubuntu, CentOS, and Mac OS. This is especially useful for testing packaging/distribution steps.
 
-### How 
+### How?
 
 VMWare Fusion is free for University of Washington students, staff, and faculty!
 
@@ -29,6 +29,11 @@ If that’s true for you too, here are some things I’ve found useful when runn
     - VSCode extension here: https://marketplace.visualstudio.com/items?itemName=fredhappyface.mackeybindings
     - You can also change it from the keybindings window, copying in this JSON: https://github.com/FredHappyface/VSCode.OSKeybindings/blob/master/MarkdownAllInOne.json
 
+
+#### Common Issues 
+
+Q: I'm running out of space! / I resized the VM disk size but it's not being reflected! 
+A: Linux VM needs to be explicitly told to resize the VM disk partition: https://support.nagios.com/kb/article/resizing-the-vm-disk-size-for-centos-7-814.html
 
 ## Writing Docs
 
