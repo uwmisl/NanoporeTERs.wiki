@@ -1,6 +1,4 @@
-# Project Infrastructure Proposal
-
-Here are my infrastructure recommendations for supporting our goal of writing distributable, maintainable software that other clients can consume and enjoy. These recommendations will facillitate this goal from end-to-end: from dependency management to deployment. I'm making these recommendations based on personal experience, research, and discussions with others, but my conclusions are by no means authoritative. Please edit/discuss if you have other ideas :)
+Here are my infrastructure recommendations for supporting our goal of writing distributable, maintainable software that other clients can consume and enjoy. These recommendations will facilitate this goal from end-to-end: from dependency management to deployment. I'm making these recommendations based on personal experience, research, and discussions with others, but my conclusions are by no means authoritative. Please edit/discuss if you have other ideas :)
 
 # Testing
 
@@ -65,8 +63,7 @@ Consistent coding styles make code easier to maintain and easier for newcomers t
 
 I recommend using [Black library](black_py) for style-enforcement and code formatting. It's a very opinionated code formatter that enforces a subset of [PEP 8][pep_8] guidelines. I think using Black will be easier for us than checking and maintaining a separate MISL style guide.
 
-  - Style consistency makes code more maintainable.
-  - (Bonus: Black is recommended by the author of the [Requests library, Kenneth Reitz][requests_py], which is one of the most elegant, pythonic libraries I've ever used (I read its source code for fun :) )
+Style consistency makes code more maintainable.
 
 ## Documentation
 
