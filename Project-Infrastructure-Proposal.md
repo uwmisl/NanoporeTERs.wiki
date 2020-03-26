@@ -1,4 +1,6 @@
-Here are my infrastructure recommendations for supporting our goal of writing distributable, maintainable software that other clients can consume and enjoy. These recommendations will facilitate this goal from end-to-end: from dependency management to deployment. I'm making these recommendations based on personal experience, research, and discussions with others, but my conclusions are by no means authoritative. Please edit/discuss if you have other ideas :)
+# Project Infrastructure Proposal
+
+Here are my infrastructure recommendations for supporting our goal of writing distributable, maintainable software that other clients can consume and enjoy. These recommendations will facillitate this goal from end-to-end: from dependency management to deployment. I'm making these recommendations based on personal experience, research, and discussions with others, but my conclusions are by no means authoritative. Please edit/discuss if you have other ideas :)
 
 # Testing
 
@@ -12,8 +14,7 @@ Unit tests should be run upon pushing to the repository (see [Git Hooks](#git-ho
 
 I've heard good things about [Hypothesis](hypothesis_py) test framework (it auto-generates edge-cases), but it might be overkill right now.
 
-I recommend we start with the unit test framework available out of the box, then bring in more heavy
-test frameworks as needed.
+I recommend we start with the unit test framework available out of the box, then bring in more heavy test frameworks as needed.
 
 # Package management
 
@@ -63,15 +64,43 @@ Consistent coding styles make code easier to maintain and easier for newcomers t
 
 I recommend using [Black library](black_py) for style-enforcement and code formatting. It's a very opinionated code formatter that enforces a subset of [PEP 8][pep_8] guidelines. I think using Black will be easier for us than checking and maintaining a separate MISL style guide.
 
-Style consistency makes code more maintainable.
+  - Style consistency makes code more maintainable.
+  - (Bonus: Black is recommended by the author of the [Requests library, Kenneth Reitz][requests_py], which is one of the most elegant, pythonic libraries I've ever used (I read its source code for fun :) )
 
 ## Documentation
 
-I recommend abiding by Python's documentation [PEP 257][pep_257]. The tool [Pydocstyle][pydocstyle] is a static analyzer that checks for compliance to this standard automatically.
+### Convention
+I recommend abiding by Python's documentation proposal [PEP 257][pep_257]. Specifically, following the [numpy documentation convention](https://numpydoc.readthedocs.io/en/latest/format.html). I prefer the numpy convention over other conventions because it's easier to read (in my opinion), and also can transpile to the Google or Sphinx styles.
+
+Here's an example of how the numpy convention looks:
+
+```python
+def polymerase_chain_reaction(dna: DNA, enzyme: Enzyme, cycles=10) -> List[DNA]:
+    """Performs a polymer chain reaction on some DNA, copying it a bunch of times.
+    
+    Parameters
+    ----------
+    dna : DNA
+        The DNA to be sequenced and copied.
+    enzyme : Enzyme
+        The specific polymerase to use in the PCR reaction.
+    cycles : int, optional
+        The number of times to run the PCR, which will result in 2**cycles copies of DNA, by default 10
+    
+    Returns
+    -------
+    List[DNA]
+        A list of DNA copies synthesized from the original strand.
+    """
+    pass
+```
+
+### Tooling
+The tool [Pydocstyle][pydocstyle] is a static analyzer that checks for compliance to this standard automatically.
 
 Choosing Pydocstyle binds us to Python >= 3.5, but this should be acceptable based on my current understanding of the project.
 
-If you're using VSCode, you can configure it to make document stubs automatically :D 
+If you're using VSCode, you can configure it to make document stubs automatically using autoDocstring and configuring it for numpy :D 
 
 ## Linting
 
@@ -164,3 +193,4 @@ This pipeline will kick off flows to check formatting, linting, and unit tests, 
 [data_science_types_py]: https://pypi.org/project/data-science-types/
 [project_structure_py]: https://docs.python-guide.org/writing/structure/
 [misl_github]: https://github.com/uwmisl/
+[numpy_doc_style]: https://numpydoc.readthedocs.io/en/latest/format.html
