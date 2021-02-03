@@ -70,7 +70,7 @@ Consistent coding styles make code easier to maintain and easier for newcomers t
 I recommend using [Black library](black_py) for style-enforcement and code formatting. It's a very opinionated code formatter that enforces a subset of [PEP 8][pep_8] guidelines. I think using Black will be easier for us than checking and maintaining a separate MISL style guide.
 
   - Style consistency makes code more maintainable.
-  - (Bonus: Black is recommended by the author of the [Requests library, Kenneth Reitz][requests_py], which is one of the most elegant, pythonic libraries I've ever used (I read its source code for fun :) )
+  - (Bonus: Black is recommended by the author of the [Requests library, Kenneth Reitz][requests_py], which is one of the most elegant, pythonic libraries I've ever used .
 
 ## Documentation
 
