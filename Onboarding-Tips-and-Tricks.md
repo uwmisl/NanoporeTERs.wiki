@@ -30,6 +30,16 @@ If that’s true for you too, here are some things I’ve found useful when runn
     - You can also change it from the keybindings window, copying in this JSON: https://github.com/FredHappyface/VSCode.OSKeybindings/blob/master/MarkdownAllInOne.json
 
 
+## Visual Studio Code 
+
+
+### Extensions 
+Here are my must-have extensions:
+
+- [Nix](https://marketplace.visualstudio.com/items?itemName=jnoortheen.nix-ide) (Not the Baptist BENOIST version, as that one lacks autocomplete). Be sure to enable "Enable Language Server".
+- [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
+
+
 #### Common Issues 
 
 Q: I'm running out of space! / I resized the VM disk size but it's not being reflected! 
